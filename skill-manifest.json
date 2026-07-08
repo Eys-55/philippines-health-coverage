@@ -1,0 +1,95 @@
+{
+  "package": "philippines-health-coverage",
+  "version": "0.1.0",
+  "runtime_boundary": {
+    "standalone": true,
+    "depends_on_foundry_paths": false,
+    "depends_on_real_life_workflows": false
+  },
+  "shared_contract": {
+    "required_output_fields": [
+      "query",
+      "sources_used",
+      "confidence_boundary",
+      "human_review_required",
+      "blocked_decisions",
+      "next_questions"
+    ],
+    "required_input_sections": [
+      "required inputs",
+      "optional inputs",
+      "artifact dependencies",
+      "stop conditions"
+    ]
+  },
+  "skills": [
+    {
+      "name": "coverage-source-research",
+      "path": "skills/coverage-source-research/SKILL.md",
+      "interface": "skills/coverage-source-research/agents/openai.yaml",
+      "default_output": "source research packet",
+      "artifact_dependencies": [
+        "artifacts/source-atlas/philippines-health-coverage-source-atlas.json",
+        "artifacts/registries/philippines-health-coverage-registry.json",
+        "artifacts/product-catalog/philippines-health-coverage-product-catalog.json"
+      ]
+    },
+    {
+      "name": "coverage-entity-lookup",
+      "path": "skills/coverage-entity-lookup/SKILL.md",
+      "interface": "skills/coverage-entity-lookup/agents/openai.yaml",
+      "default_output": "entity classification packet",
+      "artifact_dependencies": [
+        "artifacts/registries/philippines-health-coverage-registry.json",
+        "artifacts/source-atlas/philippines-health-coverage-source-atlas.json"
+      ]
+    },
+    {
+      "name": "coverage-provider-deep-dive",
+      "path": "skills/coverage-provider-deep-dive/SKILL.md",
+      "interface": "skills/coverage-provider-deep-dive/agents/openai.yaml",
+      "default_output": "provider deep-dive packet",
+      "artifact_dependencies": [
+        "artifacts/registries/philippines-health-coverage-registry.json",
+        "artifacts/product-catalog/philippines-health-coverage-product-catalog.json",
+        "artifacts/source-atlas/philippines-health-coverage-source-atlas.json",
+        "artifacts/deep-dives/maxicare-hmo-deep-dive-packet.json"
+      ]
+    },
+    {
+      "name": "coverage-type-compare",
+      "path": "skills/coverage-type-compare/SKILL.md",
+      "interface": "skills/coverage-type-compare/agents/openai.yaml",
+      "default_output": "comparison-readiness packet",
+      "artifact_dependencies": [
+        "artifacts/comparison/philippines-health-coverage-comparison-readiness.json",
+        "artifacts/registries/philippines-health-coverage-registry.json",
+        "artifacts/product-catalog/philippines-health-coverage-product-catalog.json",
+        "artifacts/source-atlas/philippines-health-coverage-source-atlas.json"
+      ]
+    },
+    {
+      "name": "coverage-navigator",
+      "path": "skills/coverage-navigator/SKILL.md",
+      "interface": "skills/coverage-navigator/agents/openai.yaml",
+      "default_output": "navigator routing packet",
+      "artifact_dependencies": [
+        "artifacts/navigator/philippines-health-coverage-navigator-flow.json",
+        "artifacts/registries/philippines-health-coverage-registry.json",
+        "artifacts/source-atlas/philippines-health-coverage-source-atlas.json",
+        "artifacts/comparison/philippines-health-coverage-comparison-readiness.json"
+      ]
+    },
+    {
+      "name": "coverage-evidence-audit",
+      "path": "skills/coverage-evidence-audit/SKILL.md",
+      "interface": "skills/coverage-evidence-audit/agents/openai.yaml",
+      "default_output": "evidence audit packet",
+      "artifact_dependencies": [
+        "evals/skill-behavior-fixtures.json",
+        "evals/philippines-health-coverage-eval-fixtures.json",
+        "artifacts/source-atlas/philippines-health-coverage-source-atlas.json"
+      ]
+    }
+  ]
+}

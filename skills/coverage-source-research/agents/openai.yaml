@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coverage Source Research"
+  short_description: "Classify Philippine coverage sources"
+  default_prompt: "Use $coverage-source-research to find and classify public sources for a Philippine health coverage question."

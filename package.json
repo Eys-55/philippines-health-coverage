@@ -1,0 +1,32 @@
+{
+  "name": "philippines-health-coverage",
+  "version": "0.1.0",
+  "description": "Standalone public-source workflow skills for researching Philippine health coverage.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": {
+    "./skill-manifest": "./skill-manifest.json",
+    "./artifacts/registry": "./artifacts/registries/philippines-health-coverage-registry.json",
+    "./artifacts/product-catalog": "./artifacts/product-catalog/philippines-health-coverage-product-catalog.json",
+    "./artifacts/source-atlas": "./artifacts/source-atlas/philippines-health-coverage-source-atlas.json",
+    "./evals": "./evals/skill-behavior-fixtures.json"
+  },
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "package.json",
+    "skill-manifest.json",
+    "skills/**",
+    "references/**",
+    "artifacts/**",
+    "evals/**",
+    "scripts/**"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate-artifacts.mjs && node scripts/validate-skill-contracts.mjs && node scripts/package-smoke-check.mjs",
+    "validate:artifacts": "node scripts/validate-artifacts.mjs",
+    "validate:skills": "node scripts/validate-skill-contracts.mjs",
+    "validate:package": "node scripts/package-smoke-check.mjs",
+    "pack:check": "npm pack --dry-run --json"
+  }
+}

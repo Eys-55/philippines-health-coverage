@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coverage Evidence Audit"
+  short_description: "Audit evidence and boundaries"
+  default_prompt: "Use $coverage-evidence-audit to review a Philippine health coverage output for source grounding and safety boundaries."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coverage Type Compare"
+  short_description: "Compare without recommendations"
+  default_prompt: "Use $coverage-type-compare to compare Philippine coverage categories without ranking or recommending."

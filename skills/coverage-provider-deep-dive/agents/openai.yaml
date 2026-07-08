@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coverage Provider Deep Dive"
+  short_description: "Research one coverage provider"
+  default_prompt: "Use $coverage-provider-deep-dive to research one Philippine HMO, insurer, or provider surface."

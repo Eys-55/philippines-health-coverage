@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coverage Navigator"
+  short_description: "Route coverage research questions"
+  default_prompt: "Use $coverage-navigator to route a Philippine health coverage question to the right research workflow."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coverage Entity Lookup"
+  short_description: "Classify coverage entities"
+  default_prompt: "Use $coverage-entity-lookup to classify a Philippine health coverage entity or product name."
