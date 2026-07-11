@@ -1,92 +1,131 @@
 {
   "version": 1,
-  "generated_for": "health-004",
-  "last_checked_at": "2026-07-08",
+  "generated_for": "philippines-health-coverage-v2",
+  "last_checked_at": "2026-07-10",
+  "ecc_concepts": [
+    {"concept": "source-heavy role", "why": "The atlas assigns authority, freshness, and verification ownership before a research skill makes a claim."},
+    {"concept": "human boundary", "why": "Each source role states what it cannot prove and who must verify the unresolved claim."},
+    {"concept": "handoff", "why": "Safe user actions turn evidence gaps into reviewer-specific next steps."}
+  ],
   "registry_reference": "artifacts/registries/philippines-health-coverage-registry.json",
   "product_catalog_reference": "artifacts/product-catalog/philippines-health-coverage-product-catalog.json",
-  "advice_boundary": "Use this atlas to explain source roles and verification needs only. Do not decide coverage, eligibility, claims, medical suitability, purchase value, or provider ranking.",
+  "advice_boundary": "Use this atlas to explain source roles, claim support, freshness, and verification needs only. Do not decide coverage, eligibility, claims, medical suitability, purchase value, authorization, or provider ranking.",
   "source_roles": [
     {
+      "role_id": "regulator-public-authority",
+      "source_ids": ["ic-hmo-ca-2025-11-30", "ic-hmo-product-circular-2017-19"],
+      "authority_level": "primary-authority",
+      "can_prove": [
+        "what the current authority source explicitly lists or states",
+        "regulatory categories and public authorization evidence within the source date"
+      ],
+      "cannot_prove": [
+        "personal eligibility, coverage, claim outcome, or provider network status",
+        "product suitability, service quality, or purchase value"
+      ],
+      "freshness_window": "Check the current authority source before any authorization-sensitive external use.",
+      "verification_owner": ["Insurance Commission or responsible public authority"],
+      "safe_user_action": "Open the current official source, record its publication or checked date, and ask the authority about unresolved status.",
+      "stale_if": ["a newer authority list or circular exists", "the source date is unknown", "the named entity or category has changed"],
+      "human_review_required": true
+    },
+    {
       "role_id": "public-payer-official",
-      "source_ids": [
-        "philhealth-benefits",
-        "philhealth-benefits-page"
+      "source_ids": ["philhealth-benefits", "philhealth-benefits-page"],
+      "authority_level": "primary-official",
+      "can_prove": [
+        "general PhilHealth programs, public benefit categories, and official service channels stated by PhilHealth"
       ],
-      "authority_level": "official",
-      "allowed_uses": [
-        "explain PhilHealth as public health insurance anchor",
-        "identify public benefit categories",
-        "route users to official benefit and member-service pages"
+      "cannot_prove": [
+        "an individual's current eligibility, benefit amount, coverage, or claim result",
+        "medical suitability or provider network participation"
       ],
-      "blocked_uses": [
-        "patient eligibility decision",
-        "benefit amount guarantee",
-        "claims approval",
-        "medical advice"
-      ],
-      "refresh_cadence": "before every external-facing release or source-sensitive update",
+      "freshness_window": "Check current PhilHealth pages before source-sensitive external use.",
+      "verification_owner": ["PhilHealth"],
+      "safe_user_action": "Use the official member or service channel for personal status and benefit verification.",
+      "stale_if": ["PhilHealth publishes newer guidance", "the service channel changes", "the checked date is missing"],
       "human_review_required": true
     },
     {
-      "role_id": "regulator-official",
-      "source_ids": [
-        "ic-hmo-ca-2025-11-30",
-        "ic-hmo-product-circular-2017-19"
+      "role_id": "hmo-insurer-provider-published",
+      "source_ids": ["maxicare-plans"],
+      "authority_level": "first-party-published",
+      "can_prove": [
+        "what the organization publicly describes about itself, its product surfaces, and its public support channels"
       ],
-      "authority_level": "official",
-      "allowed_uses": [
-        "verify whether an HMO appears in an Insurance Commission list",
-        "explain HMO product-form categories and regulatory source boundaries",
-        "separate authorization evidence from provider marketing"
+      "cannot_prove": [
+        "regulatory authorization by itself",
+        "personal coverage, exclusions, claim outcomes, or current provider network status"
       ],
-      "blocked_uses": [
-        "claim a provider currently covers a specific hospital or doctor",
-        "rank HMO quality",
-        "determine product suitability",
-        "provide legal advice"
-      ],
-      "refresh_cadence": "before adding or removing regulated entities and before release",
+      "freshness_window": "Check before each product deep dive or comparison that relies on current product claims.",
+      "verification_owner": ["publishing HMO, insurer, or provider", "responsible regulator for authorization"],
+      "safe_user_action": "Use the page as a product-description lead, then pair authority or personal claims with the responsible source.",
+      "stale_if": ["the product page changes", "terms or product names change", "the page lacks a current date and the claim is time-sensitive"],
       "human_review_required": true
     },
     {
-      "role_id": "provider-published-product",
-      "source_ids": [
-        "maxicare-plans"
+      "role_id": "employer-hr-material",
+      "source_ids": [],
+      "authority_level": "organization-specific",
+      "can_prove": [
+        "what an employer communicates about its offered benefit, enrollment process, and internal contact channels"
       ],
-      "authority_level": "provider-published",
-      "allowed_uses": [
-        "describe provider-published product surfaces",
-        "extract user verification questions",
-        "identify product families already linked to a canonical registry entity"
+      "cannot_prove": [
+        "final personal eligibility, coverage, claim approval, or current provider network status",
+        "regulatory authorization"
       ],
-      "blocked_uses": [
-        "prove regulator authorization by itself",
-        "guarantee network access",
-        "recommend purchase",
-        "determine exclusions or final coverage"
-      ],
-      "refresh_cadence": "before product deep dives and before comparison output",
+      "freshness_window": "Verify for the current benefit year or enrollment period.",
+      "verification_owner": ["employer HR or benefits administrator", "HMO or insurer for product terms"],
+      "safe_user_action": "Ask HR for current member materials, benefit-year dates, and the official verification channel.",
+      "stale_if": ["the benefit year changed", "the employee population or plan changed", "the material has no effective date"],
       "human_review_required": true
     },
     {
-      "role_id": "workflow-understanding-evidence",
-      "source_ids": [
-        "health-workflow-candidates-packet",
-        "philippines-insurance-hmo-workflows-packet"
+      "role_id": "hospital-billing-source",
+      "source_ids": [],
+      "authority_level": "operational-first-party",
+      "can_prove": [
+        "the hospital's public billing, payment, or coordination process and its contact channel"
       ],
-      "authority_level": "secondary",
-      "allowed_uses": [
-        "inspire workflow shape",
-        "identify adjacent workflow patterns",
-        "support task planning and skill extraction ideas"
+      "cannot_prove": [
+        "personal coverage, final charges, claim approval, medical necessity, or payer authorization"
       ],
-      "blocked_uses": [
-        "prove current healthcare facts",
-        "serve as active callable dependency skill",
-        "replace official public-source verification",
-        "make operational healthcare decisions"
+      "freshness_window": "Verify before a time-sensitive billing or admission interaction.",
+      "verification_owner": ["hospital billing office", "payer, HMO, or insurer"],
+      "safe_user_action": "Ask the billing office and payer to confirm their respective process responsibilities through secure channels.",
+      "stale_if": ["billing procedures or contact channels changed", "the information is undated", "the question is case-specific"],
+      "human_review_required": true
+    },
+    {
+      "role_id": "broker-marketplace",
+      "source_ids": [],
+      "authority_level": "commercial-secondary",
+      "can_prove": [
+        "what the broker or marketplace currently displays as a lead, summary, or available contact route"
       ],
-      "refresh_cadence": "when changing workflow design or selecting a new workflow family",
+      "cannot_prove": [
+        "complete policy terms, regulator status, personal suitability, purchase value, or claim outcomes"
+      ],
+      "freshness_window": "Treat as a lead and verify every material claim against current primary sources.",
+      "verification_owner": ["licensed broker or adviser", "insurer or HMO", "responsible regulator"],
+      "safe_user_action": "Trace product and authorization claims to primary sources before relying on them.",
+      "stale_if": ["the listing date is missing", "the linked primary source changed", "the product is no longer offered"],
+      "human_review_required": true
+    },
+    {
+      "role_id": "secondary-explainer",
+      "source_ids": ["health-workflow-candidates-packet", "philippines-insurance-hmo-workflows-packet"],
+      "authority_level": "secondary-context",
+      "can_prove": [
+        "how a source explains concepts, workflow patterns, or background at its stated date"
+      ],
+      "cannot_prove": [
+        "current healthcare facts, authorization, personal eligibility, coverage, claims, networks, ranking, or purchase value"
+      ],
+      "freshness_window": "Use for context only and verify material factual claims against primary sources.",
+      "verification_owner": ["responsible primary source owner"],
+      "safe_user_action": "Use the explainer to identify questions and primary sources, not as final proof.",
+      "stale_if": ["a cited primary source changed", "the explainer is undated", "the claim is currentness-sensitive"],
       "human_review_required": true
     }
   ]

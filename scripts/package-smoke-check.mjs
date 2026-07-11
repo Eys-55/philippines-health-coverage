@@ -14,8 +14,29 @@ const requiredTopLevel = [
   "references/workflow-contracts.md",
   "references/safety-boundaries.md",
   "references/artifact-map.md",
+  "references/coverage-research-packet.md",
+  "references/refusal-handoff-templates.md",
+  "references/source-authority-and-freshness.md",
+  "references/philippines-coverage-primer.md",
+  "references/release-checklist.md",
+  "evals/v1-baseline.json",
+  "evals/packet-fixtures.json",
+  "evals/refusal-fixtures.json",
+  "evals/source-authority-fixtures.json",
+  "evals/audit-severity-fixtures.json",
+  "evals/skill-behavior-fixtures.json",
+  "evals/philippines-health-coverage-eval-fixtures.json",
+  "evals/scenario-fixtures.json",
   "scripts/validate-artifacts.mjs",
+  "scripts/packet-contract.mjs",
   "scripts/validate-skill-contracts.mjs",
+  "scripts/validate-scenarios.mjs",
+  "scripts/validate-packets.mjs",
+  "scripts/validate-refusals.mjs",
+  "scripts/validate-source-authority.mjs",
+  "scripts/validate-audit-severity.mjs",
+  "scripts/validate-examples.mjs",
+  "scripts/validate-release.mjs",
   "scripts/package-smoke-check.mjs"
 ];
 
@@ -44,8 +65,8 @@ if (manifest.runtime_boundary.depends_on_foundry_paths !== false) {
 if (manifest.runtime_boundary.depends_on_real_life_workflows !== false) {
   errors.push("manifest must declare no real-life-workflows runtime dependency");
 }
-if (!Array.isArray(manifest.skills) || manifest.skills.length !== 6) {
-  errors.push("manifest must list exactly six v1 skills");
+if (!Array.isArray(manifest.skills) || manifest.skills.length !== 7) {
+  errors.push("manifest must list exactly seven v2 skills");
 }
 
 for (const skill of manifest.skills ?? []) {

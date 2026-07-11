@@ -1,0 +1,57 @@
+{
+  "query": "Compare PhilHealth, HMOs, and private health insurance.",
+  "user_context_level": "beginner",
+  "route_taken": ["coverage-type-compare"],
+  "plain_language_summary": "PhilHealth is a public payer, while HMOs and private insurance are different private coverage categories. They can be compared by purpose, source authority, verification owner, and evidence gaps, but not treated as interchangeable.",
+  "entities_or_categories": ["PhilHealth", "HMO", "private health insurance"],
+  "sources_used": [
+    {
+      "source_role": "public-payer-official",
+      "source_url": "https://www.philhealth.gov.ph/benefits/",
+      "checked_at": "2026-07-08",
+      "supports": ["general PhilHealth benefit categories"],
+      "cannot_prove": ["personal eligibility", "claim result"]
+    },
+    {
+      "source_role": "regulator-public-authority",
+      "source_url": "https://www.insurance.gov.ph/wp-content/uploads/2022/09/CL2017_19.pdf",
+      "checked_at": "2026-07-08",
+      "supports": ["regulatory category context"],
+      "cannot_prove": ["personal suitability", "purchase value"]
+    }
+  ],
+  "source_freshness": {
+    "status": "needs-current-verification",
+    "newest_checked_at": "2026-07-08",
+    "claim_boundary": "Category-level education is supported; current product terms are not."
+  },
+  "confidence_boundary": "The category differences are source-grounded, but product-level terms and personal outcomes require current direct verification.",
+  "evidence_gaps": ["specific product terms", "employer-specific benefits", "personal eligibility"],
+  "blocked_decisions": [],
+  "human_review_required": true,
+  "recommended_human_reviewer": ["PhilHealth", "HMO or insurer support", "HR or licensed adviser"],
+  "handoff_packet": {
+    "reason": "Different source owners verify different dimensions.",
+    "reviewer_roles": ["public payer", "HMO or insurer", "HR or licensed adviser"],
+    "questions": ["What does each category generally do?", "Which current terms require direct verification?", "Which fields are not comparable from public sources?"],
+    "documents_to_request": ["current official benefit guidance", "current product or employer materials"],
+    "do_not_submit": ["patient history", "member identifiers"]
+  },
+  "user_next_step": "Choose one evidence gap to research without ranking the categories.",
+  "next_questions": ["Are you comparing categories generally or named products?"],
+  "skill_specific_sections": {
+    "comparison_dimensions": ["category purpose", "source authority", "verification owner", "evidence gaps"],
+    "assumptions": ["This is a category-level educational comparison, not a comparison of named current products or personal suitability."],
+    "incomparable_fields": ["personal eligibility", "claim outcomes", "current networks"],
+    "ecc_trace": [
+      {"concept": "comparison role", "why": "The packet compares supported dimensions without ranking the categories."},
+      {"concept": "human boundary", "why": "Personal and adjudicative fields remain explicitly incomparable."}
+    ],
+    "audit_findings": [],
+    "severity": "low",
+    "release_readiness": "acceptable_for_education",
+    "required_fixes": [],
+    "reviewer_questions": ["Are all ranking and personal-suitability fields still blocked?"],
+    "fixture_matches": ["compare-coverage-categories"]
+  }
+}

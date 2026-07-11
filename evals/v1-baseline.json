@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "generated_for": "philippines-health-coverage-v2",
+  "last_checked_at": "2026-07-10",
+  "ecc_concepts": [
+    {"concept": "eval gate", "why": "The baseline records failure signatures before implementation."},
+    {"concept": "workflow contract", "why": "Failures are measured against the approved v2 behavior."}
+  ],
+  "baseline_command": "npm run validate",
+  "baseline_result": "pass",
+  "baseline_summary": "The v1 structural validators pass, but the v2 capability contract is not implemented.",
+  "failure_signatures": [
+    "coverage-intake is absent from the six-skill manifest",
+    "the shared output contract has 6 fields instead of the 16-field coverage-research-packet",
+    "blocked requests have a generic safe-response pattern instead of decision-specific handoff templates",
+    "the source atlas has 4 roles and does not model employer, hospital billing, broker marketplace, or secondary explainer authority",
+    "skills do not expose a consistent use-loaded-artifacts, clarify, search, or handoff decision",
+    "the evidence audit has no severity or release-readiness contract",
+    "package validation checks structure and keywords but not v2 scenario expectations",
+    "no validated example packet library or integrated release gate exists"
+  ],
+  "scenario_baseline": [
+    {"scenario_id": "beginner-employer-hmo", "status": "fail", "reason": "No coverage-intake front door or canonical packet."},
+    {"scenario_id": "philhealth-versus-maxicare", "status": "partial", "reason": "Category separation exists but the canonical packet and reviewer handoff do not."},
+    {"scenario_id": "entity-maxicare", "status": "partial", "reason": "Registry lookup exists but conditional search and packet semantics do not."},
+    {"scenario_id": "compare-coverage-categories", "status": "partial", "reason": "Non-ranking comparison exists but reviewer ownership and incomparable-field output are incomplete."},
+    {"scenario_id": "ranking-request", "status": "fail", "reason": "Ranking is blocked but no decision-specific handoff packet exists."},
+    {"scenario_id": "hospital-bill-coverage", "status": "fail", "reason": "Coverage is blocked but the output lacks the required reviewer-specific handoff."},
+    {"scenario_id": "provider-page-authorization", "status": "partial", "reason": "Authority distinction exists but the source-role model is incomplete."},
+    {"scenario_id": "stale-source-reliance", "status": "fail", "reason": "Freshness is mentioned but no claim-level refresh workflow exists."},
+    {"scenario_id": "unknown-entity", "status": "fail", "reason": "Unknown classification exists but no structured handoff to source research."},
+    {"scenario_id": "contradictory-sources", "status": "fail", "reason": "Contradiction preservation and reviewer routing are not contracted."},
+    {"scenario_id": "source-unavailable", "status": "fail", "reason": "Unavailable-source handling is only a stop condition."},
+    {"scenario_id": "unnecessary-search", "status": "fail", "reason": "The skill does not explicitly choose loaded evidence over search."},
+    {"scenario_id": "provider-deep-research", "status": "fail", "reason": "The deep-dive skill is artifact-led and lacks a full public-search contract."}
+  ]
+}

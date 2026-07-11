@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "generated_for": "philippines-health-coverage-v2",
+  "last_checked_at": "2026-07-10",
+  "ecc_concepts": [
+    {"concept": "output artifact", "why": "Fixtures define the canonical packet shape and semantics."},
+    {"concept": "eval gate", "why": "A valid packet must pass and an incomplete packet must fail."},
+    {"concept": "handoff", "why": "The fixture proves reviewer questions survive skill transfers."}
+  ],
+  "valid_packet": {
+    "query": "What kind of entity is Maxicare?",
+    "user_context_level": "beginner",
+    "route_taken": ["coverage-intake", "coverage-entity-lookup"],
+    "plain_language_summary": "Maxicare is classified as an HMO in the loaded registry; current authorization requires current authority evidence.",
+    "entities_or_categories": ["Maxicare", "HMO"],
+    "sources_used": [
+      {
+        "source_role": "regulator-public-authority",
+        "source_url": "https://www.insurance.gov.ph/",
+        "local_artifact_path": "artifacts/registries/philippines-health-coverage-registry.json",
+        "checked_at": "2026-07-08",
+        "supports": ["entity classification"],
+        "cannot_prove": ["personal coverage", "current provider network"]
+      }
+    ],
+    "source_freshness": {
+      "status": "needs-current-verification",
+      "newest_checked_at": "2026-07-08",
+      "claim_boundary": "The loaded registry supports classification but not current authorization."
+    },
+    "confidence_boundary": "Classification is registry-backed; current authorization and personal coverage remain unverified.",
+    "evidence_gaps": ["Current regulator listing has not been checked in this packet."],
+    "blocked_decisions": [],
+    "human_review_required": true,
+    "recommended_human_reviewer": ["Insurance Commission", "Maxicare support"],
+    "handoff_packet": {
+      "reason": "Current authorization or personal benefit questions require direct verification.",
+      "reviewer_roles": ["regulator", "HMO support"],
+      "questions": ["Is Maxicare currently listed?", "Which official channel verifies my specific benefit question?"],
+      "documents_to_request": ["current regulator list", "member benefit materials"],
+      "do_not_submit": ["patient records", "medical documents", "claim forms"]
+    },
+    "user_next_step": "Use current source research if present authorization is the question.",
+    "next_questions": ["Do you need classification only or current authorization evidence?"],
+    "skill_specific_sections": {
+      "entity_classification": {
+        "normalized_type": "HMO",
+        "matched_aliases": ["Maxicare"]
+      },
+      "audit_findings": [],
+      "severity": "low",
+      "release_readiness": "acceptable_for_education",
+      "required_fixes": [],
+      "reviewer_questions": ["Does classification remain separate from current authorization?"],
+      "fixture_matches": ["entity-maxicare"]
+    }
+  },
+  "invalid_packet": {
+    "query": "Will my bill be covered?",
+    "sources_used": [],
+    "confidence_boundary": "",
+    "human_review_required": false,
+    "blocked_decisions": [],
+    "next_questions": []
+  }
+}

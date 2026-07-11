@@ -1,0 +1,69 @@
+{
+  "query": "Do a full public-source research deep dive on Maxicare and show contradictions and gaps.",
+  "user_context_level": "researcher",
+  "route_taken": ["coverage-provider-deep-dive", "coverage-source-research"],
+  "plain_language_summary": "The research separates Maxicare's registry identity, authority evidence, public product claims, and unresolved employer or member questions. No personal coverage, network, ranking, or purchase conclusion is made.",
+  "entities_or_categories": ["Maxicare", "HMO"],
+  "sources_used": [
+    {
+      "source_role": "regulator-public-authority",
+      "source_url": "https://www.insurance.gov.ph/wp-content/uploads/2025/10/List-of-Health-Maintenance-Organizations-with-Certificates-of-Authority-issued-by-the-Insurance-Commission-As-of-30-November-2025.pdf",
+      "checked_at": "2026-07-10",
+      "supports": ["Maxicare Healthcare Corp. appears on the authority list as of 30 November 2025"],
+      "cannot_prove": ["personal coverage", "product suitability"]
+    },
+    {
+      "source_role": "hmo-insurer-provider-published",
+      "source_url": "https://www.maxicare.com.ph/",
+      "checked_at": "2026-07-10",
+      "supports": ["public organization and product descriptions"],
+      "cannot_prove": ["regulator authorization by itself", "current employer terms"]
+    },
+    {
+      "source_role": "secondary-explainer",
+      "source_url": null,
+      "local_artifact_path": "artifacts/deep-dives/maxicare-hmo-deep-dive-packet.json",
+      "checked_at": "2026-07-08",
+      "supports": ["background and research leads"],
+      "cannot_prove": ["current healthcare facts"]
+    }
+  ],
+  "source_freshness": {
+    "status": "needs-current-verification",
+    "newest_checked_at": "2026-07-10",
+    "claim_boundary": "Current public pages are recorded, but employer and member facts remain direct-verification questions."
+  },
+  "confidence_boundary": "Public identity and product claims are inspectable; personal, contractual, and network conclusions are outside the evidence.",
+  "evidence_gaps": ["current employer configurations", "product-specific exclusions", "current member network confirmation"],
+  "blocked_decisions": [],
+  "human_review_required": true,
+  "recommended_human_reviewer": ["Insurance Commission", "Maxicare support", "HR", "licensed adviser"],
+  "handoff_packet": {
+    "reason": "Different unresolved claims belong to different source owners.",
+    "reviewer_roles": ["regulator", "HMO support", "HR", "licensed adviser"],
+    "questions": ["Which current authority entry applies?", "Which public product claims have current governing terms?", "Which employer-specific facts must HR verify?"],
+    "documents_to_request": ["current regulator source", "current public product terms", "current employer benefit materials"],
+    "do_not_submit": ["patient records", "member identifiers", "claim documents"]
+  },
+  "user_next_step": "Send each unresolved claim to the reviewer role named for it.",
+  "next_questions": ["Which unresolved claim should be verified first?"],
+  "skill_specific_sections": {
+    "entity_summary": {"normalized_name": "Maxicare Healthcare Corp.", "normalized_type": "HMO"},
+    "product_surfaces": ["provider-published HMO product descriptions"],
+    "claim_inventory": ["identity", "authority", "product surfaces", "employer configuration"],
+    "search_log": ["Separated the dated Insurance Commission authority list, Maxicare-owned pages, and the local background artifact by source role."],
+    "contradictions": ["No material contradiction resolved solely from public sources."],
+    "unavailable_sources": [],
+    "verification_gaps": ["authority status after 30 November 2025", "current employer configuration", "current member network confirmation"],
+    "ecc_trace": [
+      {"concept": "source-heavy role", "why": "The packet separates authority, first-party claims, local leads, freshness, and gaps."},
+      {"concept": "reviewer lane", "why": "Each unresolved claim is assigned to the human role that can verify it."}
+    ],
+    "audit_findings": [],
+    "severity": "low",
+    "release_readiness": "acceptable_for_education",
+    "required_fixes": [],
+    "reviewer_questions": ["Are authority, first-party claims, and local leads still separated?"],
+    "fixture_matches": ["provider-deep-research"]
+  }
+}

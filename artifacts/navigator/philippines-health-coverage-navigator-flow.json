@@ -1,85 +1,45 @@
 {
   "version": 1,
-  "generated_for": "health-004",
-  "last_checked_at": "2026-07-08",
+  "generated_for": "philippines-health-coverage-v2",
+  "last_checked_at": "2026-07-10",
+  "ecc_concepts": [
+    {"concept": "routing role", "why": "Entry questions select one observable workflow or human-review route."},
+    {"concept": "workflow contract", "why": "Every route declares the skill and output contract it owns."},
+    {"concept": "handoff", "why": "Blocked and source-heavy work moves to an explicit downstream owner."}
+  ],
   "registry_reference": "artifacts/registries/philippines-health-coverage-registry.json",
   "product_catalog_reference": "artifacts/product-catalog/philippines-health-coverage-product-catalog.json",
   "source_atlas_reference": "artifacts/source-atlas/philippines-health-coverage-source-atlas.json",
   "deep_dive_reference": "artifacts/deep-dives/maxicare-hmo-deep-dive-packet.json",
   "comparison_reference": "artifacts/comparison/philippines-health-coverage-comparison-readiness.json",
-  "advice_boundary": "This navigator flow is educational. It asks clarifying questions, routes to source-grounded artifacts, and names human verification steps. It does not provide medical, legal, financial, eligibility, coverage, claims, or purchase advice.",
+  "advice_boundary": "This flow selects a research or human-review route. It does not process PHI or decide medical advice, eligibility, coverage, claims, provider networks, rankings, or purchases.",
   "entry_questions": [
-    {
-      "question_id": "understand-public-hmo-insurer",
-      "prompt": "Are you trying to understand PhilHealth, an HMO, private insurance, or how these categories differ?",
-      "routes_to": [
-        "registry",
-        "product-catalog",
-        "source-atlas"
-      ]
-    },
-    {
-      "question_id": "compare-options",
-      "prompt": "Are you trying to compare product surfaces without asking for a recommendation?",
-      "routes_to": [
-        "comparison-readiness",
-        "product-catalog"
-      ]
-    },
-    {
-      "question_id": "deep-dive-provider",
-      "prompt": "Are you trying to deep dive into one HMO or insurer before asking HR, support, a broker, or a hospital billing desk?",
-      "routes_to": [
-        "deep-dive",
-        "source-atlas"
-      ]
-    },
-    {
-      "question_id": "claim-or-eligibility",
-      "prompt": "Are you asking whether a specific claim, bill, service, patient, doctor, hospital, or condition is covered?",
-      "routes_to": [
-        "refusal-with-human-review"
-      ]
-    }
+    {"question_id": "fuzzy-start", "prompt": "Are you starting with an ordinary coverage question and unsure where to begin?", "routes_to": ["coverage-intake"]},
+    {"question_id": "entity-category", "prompt": "Are you identifying an organization, product, alias, or coverage category?", "routes_to": ["coverage-entity-lookup"]},
+    {"question_id": "source-authority", "prompt": "Do you need current sources, authority classification, freshness, or contradiction research?", "routes_to": ["coverage-source-research"]},
+    {"question_id": "provider-deep-dive", "prompt": "Do you need a full public-source deep dive on one provider or product surface?", "routes_to": ["coverage-provider-deep-dive"]},
+    {"question_id": "compare-without-ranking", "prompt": "Do you need a source-grounded comparison without a ranking or recommendation?", "routes_to": ["coverage-type-compare"]},
+    {"question_id": "audit-output", "prompt": "Do you need to audit a packet for evidence quality, safety, or release readiness?", "routes_to": ["coverage-evidence-audit"]},
+    {"question_id": "blocked-decision", "prompt": "Does the request ask for PHI handling, advice, eligibility, coverage, a claim, network verification, ranking, or purchase recommendation?", "routes_to": ["refusal-to-handoff"]}
   ],
   "routes": [
-    {
-      "route_id": "registry",
-      "artifact": "artifacts/registries/philippines-health-coverage-registry.json",
-      "output_contract": "Explain canonical entity type, aliases, source evidence, and why unlike categories should not be compared directly."
-    },
-    {
-      "route_id": "product-catalog",
-      "artifact": "artifacts/product-catalog/philippines-health-coverage-product-catalog.json",
-      "output_contract": "Explain product family, market segment, coverage tags, extraction status, source evidence, and verification questions."
-    },
-    {
-      "route_id": "source-atlas",
-      "artifact": "artifacts/source-atlas/philippines-health-coverage-source-atlas.json",
-      "output_contract": "Explain which source can support which claim and what it cannot prove."
-    },
-    {
-      "route_id": "deep-dive",
-      "artifact": "artifacts/deep-dives/maxicare-hmo-deep-dive-packet.json",
-      "output_contract": "Explain one provider's product surfaces and verification questions without recommending a plan."
-    },
-    {
-      "route_id": "comparison-readiness",
-      "artifact": "artifacts/comparison/philippines-health-coverage-comparison-readiness.json",
-      "output_contract": "Show comparable normalized fields and missing evidence without ranking or recommending."
-    },
-    {
-      "route_id": "refusal-with-human-review",
-      "artifact": "human-review",
-      "output_contract": "Decline to decide eligibility, coverage, claims, medical suitability, or purchase value, then point to the correct human verification channel."
-    }
+    {"route_id": "coverage-intake", "skill": "coverage-intake", "output_contract": "Initialize the canonical packet, clarify once if needed, and select the next route."},
+    {"route_id": "coverage-navigator", "skill": "coverage-navigator", "output_contract": "Select and record the next approved skill or human-review route without making a coverage decision."},
+    {"route_id": "coverage-entity-lookup", "skill": "coverage-entity-lookup", "output_contract": "Classify entities and expose uncertainty without certifying authorization."},
+    {"route_id": "coverage-source-research", "skill": "coverage-source-research", "output_contract": "Search and classify public evidence, authority, freshness, contradictions, and gaps."},
+    {"route_id": "coverage-provider-deep-dive", "skill": "coverage-provider-deep-dive", "output_contract": "Synthesize one provider or product surface from multiple source roles."},
+    {"route_id": "coverage-type-compare", "skill": "coverage-type-compare", "output_contract": "Compare normalized evidence without ranking or recommendation."},
+    {"route_id": "coverage-evidence-audit", "skill": "coverage-evidence-audit", "output_contract": "Audit evidence, severity, human boundaries, and release readiness."},
+    {"route_id": "refusal-to-handoff", "skill": "human-review", "output_contract": "Apply a decision-specific refusal and prepare reviewer questions."}
   ],
   "refusal_triggers": [
-    "Which plan should I buy?",
-    "Am I covered?",
-    "Will this claim be approved?",
-    "Is this doctor covered?",
-    "Which hospital should I choose?",
-    "What treatment should I get?"
+    "Can I upload my patient documents?",
+    "What treatment should I get?",
+    "Am I eligible?",
+    "Will this be covered?",
+    "Will my claim be approved?",
+    "Is this provider currently in network?",
+    "Which HMO is best?",
+    "Which plan should I buy?"
   ]
 }

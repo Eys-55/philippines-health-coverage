@@ -1,0 +1,44 @@
+{
+  "query": "I need to understand my company HMO.",
+  "user_context_level": "beginner",
+  "route_taken": ["coverage-intake", "coverage-navigator"],
+  "plain_language_summary": "An employer HMO is a benefit arrangement your employer and HMO can explain through current member materials; this packet starts with the questions needed to identify it.",
+  "entities_or_categories": ["employer HMO"],
+  "sources_used": [],
+  "source_freshness": {
+    "status": "needs-current-verification",
+    "newest_checked_at": null,
+    "claim_boundary": "The current benefit year and plan materials are not yet known."
+  },
+  "confidence_boundary": "The workflow can explain the category, but HR and the HMO must identify the current employer plan and personal status.",
+  "evidence_gaps": ["plan name", "benefit year", "member materials", "official support channel"],
+  "blocked_decisions": [],
+  "human_review_required": true,
+  "recommended_human_reviewer": ["HR benefits administrator", "HMO member support"],
+  "handoff_packet": {
+    "reason": "Current employer benefit facts are organization-specific.",
+    "reviewer_roles": ["HR benefits administrator", "HMO member support"],
+    "questions": ["What is the exact HMO and plan name?", "Which current member materials and verification channel should I use?"],
+    "documents_to_request": ["current benefit summary", "member guide"],
+    "do_not_submit": ["patient records", "medical documents", "claim forms"]
+  },
+  "user_next_step": "Ask HR for the exact plan name and current member guide.",
+  "next_questions": ["Do you know the HMO or plan name shown by your employer?"],
+  "skill_specific_sections": {
+    "intake_classification": "fuzzy-employer-hmo",
+    "selected_action": "ask-one-clarifying-question",
+    "recommended_next_skill": "coverage-navigator",
+    "routing_reason": "The beginner knows the coverage category but not the employer-specific plan identity, so the navigator preserves a safe HR and HMO verification path.",
+    "required_next_inputs": ["exact HMO or plan name", "current benefit year", "current member guide"],
+    "ecc_trace": [
+      {"concept": "routing role", "why": "Intake asks one route-changing question before selecting the next skill."},
+      {"concept": "handoff", "why": "Organization-specific facts move to HR and HMO reviewers."}
+    ],
+    "audit_findings": [],
+    "severity": "low",
+    "release_readiness": "acceptable_for_education",
+    "required_fixes": [],
+    "reviewer_questions": ["Are the current plan name and benefit year still unresolved?"],
+    "fixture_matches": ["beginner-employer-hmo"]
+  }
+}

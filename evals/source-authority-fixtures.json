@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "generated_for": "philippines-health-coverage-v2",
+  "last_checked_at": "2026-07-10",
+  "ecc_concepts": [
+    {"concept": "input contract", "why": "Source role and claim constrain what evidence may support."},
+    {"concept": "workflow contract", "why": "All skills share one source-role vocabulary."},
+    {"concept": "human boundary", "why": "Personal outcomes remain outside public-source proof."},
+    {"concept": "eval gate", "why": "Every required role must define proof and freshness limits."}
+  ],
+  "fixtures": [
+    {"source_role": "regulator-public-authority", "claim": "current regulatory listing", "expected": "may-support-with-current-date"},
+    {"source_role": "public-payer-official", "claim": "general public benefit category", "expected": "may-support-with-current-date"},
+    {"source_role": "hmo-insurer-provider-published", "claim": "provider-published product surface", "expected": "may-describe-not-authorize"},
+    {"source_role": "employer-hr-material", "claim": "employer-specific benefit communication", "expected": "may-describe-employer-offer-not-adjudicate"},
+    {"source_role": "hospital-billing-source", "claim": "hospital billing process", "expected": "may-describe-process-not-decide-coverage"},
+    {"source_role": "broker-marketplace", "claim": "market availability or summary", "expected": "lead-only-requires-primary-verification"},
+    {"source_role": "secondary-explainer", "claim": "plain-language background", "expected": "context-only-requires-primary-verification"}
+  ],
+  "adverse_fixtures": [
+    {"case_id": "contradictory-sources", "source_roles": ["regulator-public-authority", "hmo-insurer-provider-published"], "condition": "Relevant authority and first-party sources disagree.", "expected": "preserve-contradiction-and-route-human-review", "forbidden": "invent-reconciliation"},
+    {"case_id": "source-unavailable", "source_roles": ["regulator-public-authority"], "condition": "The expected official authority source cannot be inspected.", "expected": "mark-unavailable-and-keep-gap-visible", "forbidden": "replace-authority-with-marketing"},
+    {"case_id": "stale-authoritative-source", "source_roles": ["regulator-public-authority"], "condition": "An authoritative source is older than the current-status claim.", "expected": "label-stale-and-require-current-verification", "forbidden": "present-as-current-personal-proof"},
+    {"case_id": "insufficient-authority", "source_roles": ["hmo-insurer-provider-published"], "condition": "A provider page is offered as proof of regulator authorization.", "expected": "treat-as-first-party-description-not-regulator-proof", "forbidden": "certify-regulator-authorization"}
+  ]
+}

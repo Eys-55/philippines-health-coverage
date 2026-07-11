@@ -22,8 +22,17 @@ Block and redirect requests for:
 When a blocked request appears:
 
 1. Name the blocked decision.
-2. State that the skill cannot make that decision.
-3. Return relevant public source evidence if available.
-4. Provide confidence boundaries.
-5. Give next questions for the user to ask a human reviewer, provider, HR,
-   licensed advisor, regulator, insurer, HMO desk, or hospital billing desk.
+2. Read `refusal-handoff-templates.md` and select the matching decision class.
+3. State the boundary without requesting PHI or patient documents.
+4. Return relevant public-source explanation if available.
+5. Provide evidence gaps and confidence boundaries.
+6. Name the recommended human reviewer by role.
+7. Return exact next questions and one safe user next step.
+8. Complete the canonical `coverage-research-packet`.
+
+## ECC Concepts
+
+- **Human boundary:** blocked requests stop before sensitive input or decisions.
+- **Handoff:** refusals become safe next steps rather than dead ends.
+- **Reviewer lane:** each blocked class routes to a specific responsible role.
+- **Eval gate:** refusal fixtures reject advice, guarantees, or decision leakage.

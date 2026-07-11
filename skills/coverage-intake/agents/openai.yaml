@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coverage Intake"
+  short_description: "Start a safe coverage research packet"
+  default_prompt: "Use $coverage-intake to turn my Philippine health coverage question into a safe research route."

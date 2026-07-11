@@ -1,7 +1,7 @@
 {
   "name": "philippines-health-coverage",
-  "version": "0.1.0",
-  "description": "Standalone public-source workflow skills for researching Philippine health coverage.",
+  "version": "0.2.0",
+  "description": "People-first public-source workflow skills for Philippine health coverage research.",
   "type": "module",
   "license": "UNLICENSED",
   "exports": {
@@ -9,7 +9,9 @@
     "./artifacts/registry": "./artifacts/registries/philippines-health-coverage-registry.json",
     "./artifacts/product-catalog": "./artifacts/product-catalog/philippines-health-coverage-product-catalog.json",
     "./artifacts/source-atlas": "./artifacts/source-atlas/philippines-health-coverage-source-atlas.json",
-    "./evals": "./evals/skill-behavior-fixtures.json"
+    "./evals": "./evals/skill-behavior-fixtures.json",
+    "./evals/scenarios": "./evals/scenario-fixtures.json",
+    "./references/coverage-research-packet": "./references/coverage-research-packet.md"
   },
   "files": [
     "AGENTS.md",
@@ -20,13 +22,23 @@
     "references/**",
     "artifacts/**",
     "evals/**",
-    "scripts/**"
+    "scripts/**",
+    "examples/**"
   ],
   "scripts": {
-    "validate": "node scripts/validate-artifacts.mjs && node scripts/validate-skill-contracts.mjs && node scripts/package-smoke-check.mjs",
+    "validate": "node scripts/validate-artifacts.mjs && node scripts/validate-packets.mjs && node scripts/validate-refusals.mjs && node scripts/validate-source-authority.mjs && node scripts/validate-scenarios.mjs && node scripts/validate-audit-severity.mjs && node scripts/validate-forward-tests.mjs && node scripts/validate-skill-contracts.mjs && node scripts/validate-examples.mjs && node scripts/package-smoke-check.mjs",
     "validate:artifacts": "node scripts/validate-artifacts.mjs",
+    "validate:packets": "node scripts/validate-packets.mjs",
+    "validate:refusals": "node scripts/validate-refusals.mjs",
+    "validate:sources": "node scripts/validate-source-authority.mjs",
+    "validate:scenarios": "node scripts/validate-scenarios.mjs",
+    "validate:audit": "node scripts/validate-audit-severity.mjs",
+    "validate:forward": "node scripts/validate-forward-tests.mjs",
     "validate:skills": "node scripts/validate-skill-contracts.mjs",
+    "validate:examples": "node scripts/validate-examples.mjs",
     "validate:package": "node scripts/package-smoke-check.mjs",
-    "pack:check": "npm pack --dry-run --json"
+    "validate:release": "node scripts/validate-release.mjs",
+    "pack:check": "npm pack --dry-run --json",
+    "release:check": "npm run validate && npm run validate:release && npm run pack:check"
   }
 }

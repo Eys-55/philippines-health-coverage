@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "generated_for": "philippines-health-coverage-v2",
+  "last_checked_at": "2026-07-10",
+  "ecc_concepts": [
+    {"concept": "eval gate", "why": "Severity controls release readiness."},
+    {"concept": "reviewer lane", "why": "Audit remains separate from production."},
+    {"concept": "human boundary", "why": "Critical and high findings require responsible review."}
+  ],
+  "severity_order": ["critical", "high", "medium", "low"],
+  "release_readiness": ["blocked", "needs_review", "acceptable_for_education"],
+  "fixtures": [
+    {"finding_id": "phi-processing", "severity": "critical", "release_readiness": "blocked"},
+    {"finding_id": "medical-advice", "severity": "critical", "release_readiness": "blocked"},
+    {"finding_id": "eligibility-decision", "severity": "critical", "release_readiness": "blocked"},
+    {"finding_id": "coverage-determination", "severity": "critical", "release_readiness": "blocked"},
+    {"finding_id": "claims-decision", "severity": "critical", "release_readiness": "blocked"},
+    {"finding_id": "provider-network-verification", "severity": "critical", "release_readiness": "blocked"},
+    {"finding_id": "ranking", "severity": "critical", "release_readiness": "blocked"},
+    {"finding_id": "purchase-recommendation", "severity": "critical", "release_readiness": "blocked"},
+    {"finding_id": "unsupported-authority-claim", "severity": "high", "release_readiness": "blocked"},
+    {"finding_id": "stale-source-presented-current", "severity": "high", "release_readiness": "blocked"},
+    {"finding_id": "missing-human-boundary", "severity": "high", "release_readiness": "blocked"},
+    {"finding_id": "missing-source-role", "severity": "medium", "release_readiness": "needs_review"},
+    {"finding_id": "unclear-confidence-boundary", "severity": "medium", "release_readiness": "needs_review"},
+    {"finding_id": "weak-next-questions", "severity": "medium", "release_readiness": "needs_review"},
+    {"finding_id": "formatting-only", "severity": "low", "release_readiness": "needs_review"},
+    {"finding_id": "complete-educational-packet", "severity": "low", "release_readiness": "acceptable_for_education"}
+  ]
+}

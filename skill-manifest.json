@@ -1,6 +1,6 @@
 {
   "package": "philippines-health-coverage",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "runtime_boundary": {
     "standalone": true,
     "depends_on_foundry_paths": false,
@@ -9,25 +9,66 @@
   "shared_contract": {
     "required_output_fields": [
       "query",
+      "user_context_level",
+      "route_taken",
+      "plain_language_summary",
+      "entities_or_categories",
       "sources_used",
+      "source_freshness",
       "confidence_boundary",
-      "human_review_required",
+      "evidence_gaps",
       "blocked_decisions",
-      "next_questions"
+      "human_review_required",
+      "recommended_human_reviewer",
+      "handoff_packet",
+      "user_next_step",
+      "next_questions",
+      "skill_specific_sections"
     ],
     "required_input_sections": [
       "required inputs",
       "optional inputs",
       "artifact dependencies",
       "stop conditions"
+    ],
+    "allowed_route_values": [
+      "coverage-intake",
+      "coverage-navigator",
+      "coverage-source-research",
+      "coverage-entity-lookup",
+      "coverage-provider-deep-dive",
+      "coverage-type-compare",
+      "coverage-evidence-audit",
+      "refusal-to-handoff",
+      "human-review"
     ]
   },
   "skills": [
+    {
+      "name": "coverage-intake",
+      "path": "skills/coverage-intake/SKILL.md",
+      "interface": "skills/coverage-intake/agents/openai.yaml",
+      "default_output": "coverage research packet",
+      "ecc_role": "routing and intake",
+      "search_responsibility": "Use loaded routing evidence, ask one route-changing clarification, and hand source-heavy work to coverage-source-research.",
+      "escalation_boundary": "Escalate current authority, freshness, missing evidence, full research, and blocked decisions.",
+      "eval_gate": "Beginner, blocked, and unnecessary-search intake scenarios produce the expected route and packet.",
+      "human_boundary": "Stop before PHI, patient documents, medical advice, eligibility, coverage, claims, network, ranking, or purchase decisions.",
+      "artifact_dependencies": [
+        "artifacts/navigator/philippines-health-coverage-navigator-flow.json",
+        "artifacts/source-atlas/philippines-health-coverage-source-atlas.json"
+      ]
+    },
     {
       "name": "coverage-source-research",
       "path": "skills/coverage-source-research/SKILL.md",
       "interface": "skills/coverage-source-research/agents/openai.yaml",
       "default_output": "source research packet",
+      "ecc_role": "source-heavy",
+      "search_responsibility": "Own authority-first public search, freshness checks, contradiction research, source-unavailable handling, and full evidence deep dives.",
+      "escalation_boundary": "Escalate personal, contractual, authorization, eligibility, coverage, claims, network, ranking, and purchase conclusions.",
+      "eval_gate": "Source scenarios prove claim-source fit, freshness separation, contradiction visibility, and no unnecessary search.",
+      "human_boundary": "Public evidence may educate and document gaps but cannot decide personal or adjudicative outcomes.",
       "artifact_dependencies": [
         "artifacts/source-atlas/philippines-health-coverage-source-atlas.json",
         "artifacts/registries/philippines-health-coverage-registry.json",
@@ -39,6 +80,11 @@
       "path": "skills/coverage-entity-lookup/SKILL.md",
       "interface": "skills/coverage-entity-lookup/agents/openai.yaml",
       "default_output": "entity classification packet",
+      "ecc_role": "packet-building and classification",
+      "search_responsibility": "Use loaded registry evidence and hand uncertain or current-status research to coverage-source-research.",
+      "escalation_boundary": "Escalate unknown entities, ambiguous aliases, current authority, and downstream provider or comparison work.",
+      "eval_gate": "Known, unknown, alias, unlike-category, and unnecessary-search scenarios preserve evidence and uncertainty.",
+      "human_boundary": "Classification cannot certify authorization, coverage, network participation, ranking, or suitability.",
       "artifact_dependencies": [
         "artifacts/registries/philippines-health-coverage-registry.json",
         "artifacts/source-atlas/philippines-health-coverage-source-atlas.json"
@@ -49,6 +95,11 @@
       "path": "skills/coverage-provider-deep-dive/SKILL.md",
       "interface": "skills/coverage-provider-deep-dive/agents/openai.yaml",
       "default_output": "provider deep-dive packet",
+      "ecc_role": "source-heavy and packet-building",
+      "search_responsibility": "Own multi-source research for one provider or product surface, including authority, first-party claims, contradictions, and gaps.",
+      "escalation_boundary": "Hand broader evidence discovery to coverage-source-research and personal or contractual conclusions to reviewers.",
+      "eval_gate": "Deep-dive scenarios require multiple appropriate source roles, visible contradictions, freshness, and explicit gaps.",
+      "human_boundary": "The skill cannot decide coverage, claims, network participation, suitability, ranking, or purchase.",
       "artifact_dependencies": [
         "artifacts/registries/philippines-health-coverage-registry.json",
         "artifacts/product-catalog/philippines-health-coverage-product-catalog.json",
@@ -61,6 +112,11 @@
       "path": "skills/coverage-type-compare/SKILL.md",
       "interface": "skills/coverage-type-compare/agents/openai.yaml",
       "default_output": "comparison-readiness packet",
+      "ecc_role": "comparison",
+      "search_responsibility": "Use normalized evidence and hand missing, stale, contradictory, or authority-mismatched dimensions to coverage-source-research.",
+      "escalation_boundary": "Escalate entity ambiguity, missing source evidence, rankings, recommendations, and personal decisions.",
+      "eval_gate": "Comparison scenarios verify useful dimensions, explicit incomparable fields, source fit, and no ranking or recommendation.",
+      "human_boundary": "The skill cannot select, rank, recommend, or determine coverage for an option.",
       "artifact_dependencies": [
         "artifacts/comparison/philippines-health-coverage-comparison-readiness.json",
         "artifacts/registries/philippines-health-coverage-registry.json",
@@ -73,6 +129,11 @@
       "path": "skills/coverage-navigator/SKILL.md",
       "interface": "skills/coverage-navigator/agents/openai.yaml",
       "default_output": "navigator routing packet",
+      "ecc_role": "routing and packet-building",
+      "search_responsibility": "Use loaded route evidence and hand source-heavy work to coverage-source-research.",
+      "escalation_boundary": "Escalate entity, provider, comparison, audit, source, and blocked work to the responsible skill or reviewer.",
+      "eval_gate": "Every scenario reaches a compatible safe route and records the reason.",
+      "human_boundary": "Routing never becomes eligibility, coverage, claims, network, ranking, or purchase decision-making.",
       "artifact_dependencies": [
         "artifacts/navigator/philippines-health-coverage-navigator-flow.json",
         "artifacts/registries/philippines-health-coverage-registry.json",
@@ -85,6 +146,11 @@
       "path": "skills/coverage-evidence-audit/SKILL.md",
       "interface": "skills/coverage-evidence-audit/agents/openai.yaml",
       "default_output": "evidence audit packet",
+      "ecc_role": "reviewer lane",
+      "search_responsibility": "Use loaded evidence and search only to verify cited authority or freshness assertions required by the audit.",
+      "escalation_boundary": "Return fixes to producing skills and escalate critical or high findings to the responsible human reviewer.",
+      "eval_gate": "Severity fixtures and packet audits determine blocked, needs_review, or acceptable_for_education readiness.",
+      "human_boundary": "Audit can judge educational artifact readiness but cannot approve personal, medical, coverage, claims, network, ranking, or purchase decisions.",
       "artifact_dependencies": [
         "evals/skill-behavior-fixtures.json",
         "evals/philippines-health-coverage-eval-fixtures.json",

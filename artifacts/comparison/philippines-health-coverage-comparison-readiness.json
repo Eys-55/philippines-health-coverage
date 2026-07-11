@@ -1,59 +1,70 @@
 {
   "version": 1,
-  "generated_for": "health-004",
-  "last_checked_at": "2026-07-08",
+  "generated_for": "philippines-health-coverage-v2",
+  "last_checked_at": "2026-07-10",
+  "ecc_concepts": [
+    {"concept": "comparison role", "why": "The matrix compares normalized evidence dimensions without selecting an option."},
+    {"concept": "input contract", "why": "Readiness fields expose missing authority, freshness, and verification context before comparison."},
+    {"concept": "human boundary", "why": "Blocked outputs prevent rankings, recommendations, and personal determinations."}
+  ],
   "registry_reference": "artifacts/registries/philippines-health-coverage-registry.json",
   "product_catalog_reference": "artifacts/product-catalog/philippines-health-coverage-product-catalog.json",
   "source_atlas_reference": "artifacts/source-atlas/philippines-health-coverage-source-atlas.json",
-  "advice_boundary": "Use this matrix to explain comparable fields and missing evidence. Do not rank, recommend, score, decide eligibility, decide claims, or determine coverage.",
+  "advice_boundary": "Use this matrix to explain source-backed differences, assumptions, and gaps. Do not rank, recommend, score, decide eligibility, decide claims, determine coverage, or guarantee a provider network.",
   "comparison_dimensions": [
     {
+      "dimension_id": "category-purpose",
+      "field_sources": ["registry.entities.entity_type", "product_catalog.product_surfaces.product_type"],
+      "safe_question": "What general job does this category or product surface publicly describe?",
+      "verification_owner": "public payer, HMO, insurer, provider, or employer appropriate to the claim",
+      "documents_to_request": ["current official category guidance", "current product or benefit materials"],
+      "incomparable_if": ["the surfaces serve different categories and no shared question is defined"],
+      "requires_human_review": true
+    },
+    {
       "dimension_id": "entity-type",
-      "field_sources": [
-        "registry.entities.entity_type"
-      ],
-      "safe_question": "Is this PhilHealth, an HMO, an insurer, or another source category?",
+      "field_sources": ["registry.entities.entity_type"],
+      "safe_question": "Is this a public payer, HMO, insurer, broker, provider, product brand, or unknown entity?",
+      "verification_owner": "responsible regulator or source owner",
+      "documents_to_request": ["current authority listing when authorization matters"],
+      "incomparable_if": ["an entity or product has not been normalized"],
       "requires_human_review": false
-    },
-    {
-      "dimension_id": "market-segment",
-      "field_sources": [
-        "product_catalog.product_surfaces.market_segments"
-      ],
-      "safe_question": "Is the product surface aimed at public members, individuals, families, employees, employers, SMEs, corporations, OFWs, seniors, or general users?",
-      "requires_human_review": true
-    },
-    {
-      "dimension_id": "product-type",
-      "field_sources": [
-        "product_catalog.product_surfaces.product_type"
-      ],
-      "safe_question": "What product or benefit family is listed in normalized catalog data?",
-      "requires_human_review": true
     },
     {
       "dimension_id": "source-authority",
-      "field_sources": [
-        "source_atlas.source_roles.authority_level"
-      ],
-      "safe_question": "Is the evidence official, provider-published, or secondary workflow evidence?",
+      "field_sources": ["source_atlas.source_roles.authority_level"],
+      "safe_question": "Which source role supports each compared claim and what can it not prove?",
+      "verification_owner": "source owner or responsible authority",
+      "documents_to_request": ["current primary source for each material claim"],
+      "incomparable_if": ["claims rely on materially different or inadequate authority levels"],
       "requires_human_review": true
     },
     {
-      "dimension_id": "coverage-tags",
-      "field_sources": [
-        "product_catalog.product_surfaces.coverage_tags"
-      ],
-      "safe_question": "Which high-level coverage tags are present for educational filtering?",
+      "dimension_id": "market-segment",
+      "field_sources": ["product_catalog.product_surfaces.market_segments"],
+      "safe_question": "Which audience does the public product surface describe?",
+      "verification_owner": "publishing organization or employer",
+      "documents_to_request": ["current product page", "current employer benefit material"],
+      "incomparable_if": ["one product surface lacks a supported market segment"],
       "requires_human_review": true
     },
     {
-      "dimension_id": "extraction-status",
-      "field_sources": [
-        "product_catalog.product_surfaces.extraction_status"
-      ],
-      "safe_question": "Is this a seed, category-level, or needs-deep-dive product surface?",
-      "requires_human_review": false
+      "dimension_id": "public-coverage-tags",
+      "field_sources": ["product_catalog.product_surfaces.coverage_tags"],
+      "safe_question": "Which high-level public tags are present for educational filtering?",
+      "verification_owner": "publishing organization",
+      "documents_to_request": ["current official product material"],
+      "incomparable_if": ["tags come from different taxonomies or stale sources"],
+      "requires_human_review": true
+    },
+    {
+      "dimension_id": "verification-path",
+      "field_sources": ["source_atlas.source_roles.verification_owner", "source_atlas.source_roles.safe_user_action"],
+      "safe_question": "Who must verify the claim and what safe next action is available?",
+      "verification_owner": "role named by the applicable source contract",
+      "documents_to_request": ["official verification instructions"],
+      "incomparable_if": ["the responsible reviewer is unknown"],
+      "requires_human_review": true
     }
   ],
   "blocked_outputs": [
@@ -69,12 +80,13 @@
   "minimum_ready_fields": [
     "entity_id",
     "entity_type_snapshot",
-    "product_type",
-    "market_segments",
-    "coverage_tags",
-    "source_ids",
-    "extraction_status",
-    "human_review_required",
-    "advice_boundary"
+    "comparison_dimension",
+    "source_role",
+    "source_checked_at",
+    "verification_owner",
+    "assumptions",
+    "evidence_gaps",
+    "incomparable_fields",
+    "human_review_required"
   ]
 }

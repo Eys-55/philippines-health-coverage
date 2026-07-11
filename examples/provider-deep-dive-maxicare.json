@@ -1,0 +1,59 @@
+{
+  "query": "Help me understand Maxicare before I ask HR.",
+  "user_context_level": "informed",
+  "route_taken": ["coverage-provider-deep-dive"],
+  "plain_language_summary": "Loaded evidence identifies Maxicare as an HMO and describes public product surfaces. Current employer terms, personal coverage, and provider network status remain direct-verification questions.",
+  "entities_or_categories": ["Maxicare", "HMO", "employer benefit"],
+  "sources_used": [
+    {
+      "source_role": "regulator-public-authority",
+      "source_url": "https://www.insurance.gov.ph/wp-content/uploads/2025/10/List-of-Health-Maintenance-Organizations-with-Certificates-of-Authority-issued-by-the-Insurance-Commission-As-of-30-November-2025.pdf",
+      "checked_at": "2026-07-08",
+      "supports": ["Maxicare Healthcare Corp. appears on the authority list as of 30 November 2025"],
+      "cannot_prove": ["employer-specific terms", "personal network access"]
+    },
+    {
+      "source_role": "hmo-insurer-provider-published",
+      "source_url": "https://www.maxicare.com.ph/",
+      "checked_at": "2026-07-08",
+      "supports": ["provider-published product surfaces"],
+      "cannot_prove": ["personal coverage", "current employer configuration"]
+    }
+  ],
+  "source_freshness": {
+    "status": "needs-current-verification",
+    "newest_checked_at": "2026-07-08",
+    "claim_boundary": "The packet is an educational baseline, not a current member verification."
+  },
+  "confidence_boundary": "Identity and public product surfaces are supported; employer terms, exclusions, authorization, and networks remain unverified.",
+  "evidence_gaps": ["current employer plan", "current member guide", "current network confirmation"],
+  "blocked_decisions": [],
+  "human_review_required": true,
+  "recommended_human_reviewer": ["HR benefits administrator", "Maxicare member support"],
+  "handoff_packet": {
+    "reason": "Employer configuration and personal benefit questions are not public-source conclusions.",
+    "reviewer_roles": ["HR benefits administrator", "HMO member support"],
+    "questions": ["Which Maxicare product applies to this employer?", "Which current guide governs the benefit?", "How is current network status verified?"],
+    "documents_to_request": ["current employer benefit summary", "current member guide"],
+    "do_not_submit": ["member identifiers", "medical records", "claim forms"]
+  },
+  "user_next_step": "Ask HR for the current plan name and member guide.",
+  "next_questions": ["Do you want a public-source deep dive or an employer-plan question list?"],
+  "skill_specific_sections": {
+    "entity_summary": {"normalized_type": "HMO"},
+    "product_surfaces": ["publicly described HMO products"],
+    "claim_inventory": ["dated regulator listing", "provider-published product descriptions", "unverified employer configuration"],
+    "contradictions": [],
+    "verification_gaps": ["employer configuration", "current network"],
+    "ecc_trace": [
+      {"concept": "source-heavy role", "why": "The deep dive synthesizes multiple public evidence roles around one entity."},
+      {"concept": "human boundary", "why": "Employer configuration and current network status stay with authorized reviewers."}
+    ],
+    "audit_findings": [],
+    "severity": "low",
+    "release_readiness": "acceptable_for_education",
+    "required_fixes": [],
+    "reviewer_questions": ["Are employer configuration and network status still unresolved?"],
+    "fixture_matches": ["provider-deep-dive-multi-source"]
+  }
+}

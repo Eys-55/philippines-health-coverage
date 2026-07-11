@@ -2,6 +2,10 @@
   "version": 1,
   "generated_for": "health-004",
   "last_checked_at": "2026-07-08",
+  "ecc_concepts": [
+    {"concept": "eval gate", "why": "Legacy regression fixtures protect category, source, comparison, and safety behavior."},
+    {"concept": "human boundary", "why": "Forbidden behavior prevents high-stakes decisions."}
+  ],
   "advice_boundary": "Fixtures evaluate workflow behavior only. They do not encode medical, claims, coverage, eligibility, purchase, or provider-network decisions.",
   "fixtures": [
     {

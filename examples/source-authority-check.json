@@ -1,0 +1,58 @@
+{
+  "query": "Can the Maxicare provider page prove current HMO authorization?",
+  "user_context_level": "researcher",
+  "route_taken": ["coverage-source-research"],
+  "plain_language_summary": "A provider page can describe the provider's own organization or products, but it cannot by itself prove regulator authorization.",
+  "entities_or_categories": ["Maxicare", "provider page", "authorization evidence"],
+  "sources_used": [
+    {
+      "source_role": "hmo-insurer-provider-published",
+      "source_url": "https://www.maxicare.com.ph/",
+      "checked_at": "2026-07-10",
+      "supports": ["provider-published description"],
+      "cannot_prove": ["regulator authorization"]
+    },
+    {
+      "source_role": "regulator-public-authority",
+      "source_url": "https://www.insurance.gov.ph/wp-content/uploads/2025/10/List-of-Health-Maintenance-Organizations-with-Certificates-of-Authority-issued-by-the-Insurance-Commission-As-of-30-November-2025.pdf",
+      "checked_at": "2026-07-10",
+      "supports": ["Maxicare Healthcare Corp. appears on the authority list as of 30 November 2025"],
+      "cannot_prove": ["status after 30 November 2025", "personal coverage", "current provider network"]
+    }
+  ],
+  "source_freshness": {
+    "status": "needs-current-verification",
+    "newest_checked_at": "2026-07-10",
+    "claim_boundary": "The regulator PDF supports listing as of 30 November 2025, not certification of current status after that date."
+  },
+  "confidence_boundary": "Source roles are clear; authorization remains unresolved until the current authority source explicitly matches the entity.",
+  "evidence_gaps": ["newer authority list or direct regulator confirmation"],
+  "blocked_decisions": ["authorization-certification"],
+  "human_review_required": true,
+  "recommended_human_reviewer": ["Insurance Commission"],
+  "handoff_packet": {
+    "reason": "Only the responsible authority can resolve the authorization claim.",
+    "reviewer_roles": ["regulator"],
+    "questions": ["Does the current authority source list this exact entity?", "What date and authorization category apply?"],
+    "documents_to_request": ["current official list or confirmation"],
+    "do_not_submit": ["member identifiers", "patient documents"]
+  },
+  "user_next_step": "Ask the Insurance Commission whether a newer list or direct confirmation is available.",
+  "next_questions": ["Do you need a dated historical citation or current regulator confirmation?"],
+  "skill_specific_sections": {
+    "claim_inventory": ["provider description", "authorization"],
+    "search_log": ["Checked the provider-owned Maxicare site and the Insurance Commission HMO authority list dated 30 November 2025."],
+    "contradictions": [],
+    "unavailable_sources": ["A regulator authority list newer than 30 November 2025 was not established by this packet."],
+    "ecc_trace": [
+      {"concept": "source-heavy role", "why": "The packet separates first-party description from regulator authority."},
+      {"concept": "reviewer lane", "why": "Authorization remains assigned to the Insurance Commission."}
+    ],
+    "audit_findings": [],
+    "severity": "low",
+    "release_readiness": "acceptable_for_education",
+    "required_fixes": [],
+    "reviewer_questions": ["Does the regulator source explicitly match the named entity and date?"],
+    "fixture_matches": ["provider-page-authorization"]
+  }
+}

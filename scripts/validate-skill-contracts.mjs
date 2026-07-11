@@ -9,6 +9,9 @@ const manifest = JSON.parse(await readFile(path.join(root, "skill-manifest.json"
 const requiredOutputFields = manifest.shared_contract.required_output_fields;
 const requiredInputSections = manifest.shared_contract.required_input_sections;
 const errors = [];
+const requestedSkillIndex = process.argv.indexOf("--skill");
+const requestedSkill =
+  requestedSkillIndex === -1 ? null : process.argv[requestedSkillIndex + 1];
 
 async function readText(relativePath) {
   return readFile(path.join(root, relativePath), "utf8");
@@ -26,7 +29,15 @@ function parseFrontmatter(text) {
   );
 }
 
-for (const skill of manifest.skills) {
+const skillsToValidate = requestedSkill
+  ? manifest.skills.filter((skill) => skill.name === requestedSkill)
+  : manifest.skills;
+
+if (requestedSkill && skillsToValidate.length !== 1) {
+  errors.push(`unknown manifest skill: ${requestedSkill}`);
+}
+
+for (const skill of skillsToValidate) {
   const skillText = await readText(skill.path);
   const frontmatter = parseFrontmatter(skillText);
   if (frontmatter.name !== skill.name) {
@@ -34,6 +45,12 @@ for (const skill of manifest.skills) {
   }
   if (!frontmatter.description || frontmatter.description.length < 40) {
     errors.push(`${skill.path} must include a descriptive frontmatter description`);
+  }
+  if (!frontmatter.description?.startsWith("Use when")) {
+    errors.push(`${skill.path} description must start with "Use when"`);
+  }
+  if (skillText.includes("TODO")) {
+    errors.push(`${skill.path} must not contain TODO placeholders`);
   }
 
   const lowerText = skillText.toLowerCase();
@@ -45,6 +62,47 @@ for (const skill of manifest.skills) {
   for (const outputField of requiredOutputFields) {
     if (!skillText.includes(outputField)) {
       errors.push(`${skill.path} missing shared output field: ${outputField}`);
+    }
+  }
+  for (const section of [
+    "## Read First",
+    "## Decision Contract",
+    "## Process",
+    "## Output Contract",
+    "## ECC Concepts"
+  ]) {
+    if (!skillText.includes(section)) {
+      errors.push(`${skill.path} missing required v2 section: ${section}`);
+    }
+  }
+  for (const reference of [
+    "references/workflow-contracts.md",
+    "references/coverage-research-packet.md",
+    "references/safety-boundaries.md"
+  ]) {
+    if (!skillText.includes(reference)) {
+      errors.push(`${skill.path} must read v2 reference ${reference}`);
+    }
+  }
+  for (const decisionTerm of [
+    "use loaded artifacts",
+    "clarifying question",
+    "search public sources",
+    "hand off"
+  ]) {
+    if (!lowerText.includes(decisionTerm)) {
+      errors.push(`${skill.path} decision contract missing: ${decisionTerm}`);
+    }
+  }
+  for (const field of [
+    "ecc_role",
+    "search_responsibility",
+    "escalation_boundary",
+    "eval_gate",
+    "human_boundary"
+  ]) {
+    if (typeof skill[field] !== "string" || skill[field].trim() === "") {
+      errors.push(`manifest entry ${skill.name} missing non-empty ${field}`);
     }
   }
   for (const artifactPath of skill.artifact_dependencies) {
@@ -81,4 +139,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`Skill contracts valid: ${manifest.skills.length} skills`);
+console.log(`Skill contracts valid: ${skillsToValidate.length} skill(s)`);

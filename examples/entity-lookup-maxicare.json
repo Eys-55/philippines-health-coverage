@@ -1,0 +1,51 @@
+{
+  "query": "What kind of entity is Maxicare?",
+  "user_context_level": "beginner",
+  "route_taken": ["coverage-entity-lookup"],
+  "plain_language_summary": "The loaded registry classifies Maxicare as an HMO. That classification does not by itself prove current authorization, personal coverage, or network access.",
+  "entities_or_categories": ["Maxicare", "HMO"],
+  "sources_used": [
+    {
+      "source_role": "regulator-public-authority",
+      "source_url": "https://www.insurance.gov.ph/wp-content/uploads/2025/10/List-of-Health-Maintenance-Organizations-with-Certificates-of-Authority-issued-by-the-Insurance-Commission-As-of-30-November-2025.pdf",
+      "checked_at": "2026-07-08",
+      "supports": ["Maxicare Healthcare Corp. appears on the authority list as of 30 November 2025"],
+      "cannot_prove": ["personal coverage", "current network access"]
+    }
+  ],
+  "source_freshness": {
+    "status": "needs-current-verification",
+    "newest_checked_at": "2026-07-08",
+    "claim_boundary": "The packet supports classification, not current authorization."
+  },
+  "confidence_boundary": "HMO classification is supported by loaded evidence; current status requires a current authority check.",
+  "evidence_gaps": ["current regulator listing"],
+  "blocked_decisions": [],
+  "human_review_required": true,
+  "recommended_human_reviewer": ["Insurance Commission", "Maxicare support"],
+  "handoff_packet": {
+    "reason": "Current authorization and personal benefit questions require direct verification.",
+    "reviewer_roles": ["regulator", "HMO support"],
+    "questions": ["Is Maxicare currently listed by the authority?", "Which channel verifies a specific member benefit?"],
+    "documents_to_request": ["current regulator list", "current member guide"],
+    "do_not_submit": ["member identifiers", "patient records"]
+  },
+  "user_next_step": "Use coverage-source-research if current authorization is the actual question.",
+  "next_questions": ["Do you need classification only or current authority evidence?"],
+  "skill_specific_sections": {
+    "entity_classification": {"normalized_type": "HMO", "matched_aliases": ["Maxicare"]},
+    "matched_aliases": ["Maxicare", "Maxicare Healthcare Corp."],
+    "entity_relationships": ["Maxicare Healthcare Corp. is listed in the regulator's HMO authority document dated 30 November 2025."],
+    "classification_uncertainty": "The dated list supports historical listing, not authorization after 30 November 2025.",
+    "ecc_trace": [
+      {"concept": "packet-building role", "why": "The lookup normalizes identity while preserving authorization uncertainty."},
+      {"concept": "handoff", "why": "Current authority evidence moves to source research and the regulator."}
+    ],
+    "audit_findings": [],
+    "severity": "low",
+    "release_readiness": "acceptable_for_education",
+    "required_fixes": [],
+    "reviewer_questions": ["Does classification remain separate from current authorization?"],
+    "fixture_matches": ["entity-maxicare"]
+  }
+}
