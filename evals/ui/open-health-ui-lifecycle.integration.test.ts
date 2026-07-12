@@ -36,9 +36,12 @@ describe('open-health-ui lifecycle', () => {
     const reused = await startHealthUi({ root, stateDir, port })
 
     expect(state.status).toBe('started')
+    expect(state).not.toHaveProperty('ownerToken')
     expect(state.url).toBe(`http://127.0.0.1:${port}`)
     expect(reused).toMatchObject({ status: 'reused', pid: state.pid, url: state.url })
-    expect(await getHealthUiStatus({ root, stateDir })).toMatchObject({ status: 'running', pid: state.pid })
+    const running = await getHealthUiStatus({ root, stateDir })
+    expect(running).toMatchObject({ status: 'running', pid: state.pid })
+    expect(running).not.toHaveProperty('ownerToken')
     expect(await stopHealthUi({ root, stateDir })).toMatchObject({ status: 'stopped', pid: state.pid })
     expect(await stopHealthUi({ root, stateDir })).toEqual({ status: 'not-running' })
     expect(await getHealthUiStatus({ root, stateDir })).toEqual({ status: 'not-running' })

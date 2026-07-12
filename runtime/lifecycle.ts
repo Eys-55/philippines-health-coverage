@@ -7,13 +7,21 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 type PersistedState = { pid: number; port: number; url: string; projectRoot: string; ownerToken: string; startedAt: string }
-export type UiLifecycleState = PersistedState & { status: 'started' | 'reused' }
+type PublicState = Omit<PersistedState, 'ownerToken'>
+export type UiLifecycleState = PublicState & { status: 'started' | 'reused' }
 export type UiStopState = { status: 'stopped' | 'not-running'; pid?: number }
-export type UiStatusState = PersistedState & { status: 'running' }
+export type UiStatusState = PublicState & { status: 'running' }
 type LifecycleOptions = { root?: string; stateDir?: string; port?: number }
 
 const wait = (milliseconds: number) => new Promise((resolve) => setTimeout(resolve, milliseconds))
 const statePath = (stateDir: string) => path.join(stateDir, 'health-ui-state.json')
+const publicState = (state: PersistedState): PublicState => ({
+  pid: state.pid,
+  port: state.port,
+  url: state.url,
+  projectRoot: state.projectRoot,
+  startedAt: state.startedAt,
+})
 
 async function readState(stateDir: string): Promise<PersistedState | null> {
   try {
@@ -67,7 +75,7 @@ export async function startHealthUi(options: LifecycleOptions = {}): Promise<UiL
 
   if (existing) {
     if (previous && previous.projectRoot === root && await realpath(existing.projectRoot) === root && processExists(previous.pid)) {
-      return { ...previous, status: 'reused' }
+      return { ...publicState(previous), status: 'reused' }
     }
     throw new Error('health-ui-port-conflict')
   }
@@ -94,7 +102,7 @@ export async function startHealthUi(options: LifecycleOptions = {}): Promise<UiL
       }
       await writeFile(statePath(stateDir), `${JSON.stringify(state, null, 2)}\n`)
       await writeFile(logPath, `Started ${state.url}\n`)
-      return { ...state, status: 'started' }
+      return { ...publicState(state), status: 'started' }
     }
     if (child.exitCode !== null) break
     await wait(100)
@@ -128,7 +136,7 @@ export async function getHealthUiStatus(options: LifecycleOptions = {}): Promise
   const state = await readState(stateDir)
   if (!state || state.projectRoot !== root || !processExists(state.pid)) return { status: 'not-running' }
   const live = await health(state.port, state.ownerToken)
-  return live && await realpath(live.projectRoot) === root ? { ...state, status: 'running' } : { status: 'not-running' }
+  return live && await realpath(live.projectRoot) === root ? { ...publicState(state), status: 'running' } : { status: 'not-running' }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
