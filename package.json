@@ -36,7 +36,7 @@
   "scripts": {
     "dev": "vite --config ui/vite.config.ts",
     "runtime": "tsx runtime/server.ts",
-    "ui:start": "npm run build && tsx runtime/lifecycle.ts start",
+    "ui:start": "tsx runtime/lifecycle.ts start",
     "ui:status": "tsx runtime/lifecycle.ts status",
     "ui:stop": "tsx runtime/lifecycle.ts stop",
     "test:ui": "vitest run --config ui/vite.config.ts",
