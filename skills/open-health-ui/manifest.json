@@ -1,0 +1,8 @@
+{
+  "name": "open-health-ui",
+  "path": "skills/open-health-ui",
+  "runtime_visibility": "standalone-only",
+  "runtime_targets": ["codex", "claude-code", "opencode"],
+  "invocation": "$open-health-ui",
+  "purpose": "Start, reuse, report, or stop the local beginner Coverage Guide."
+}

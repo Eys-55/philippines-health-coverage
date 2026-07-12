@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open Health UI"
+  short_description: "Open or stop the local Coverage Guide"
+  default_prompt: "Use $open-health-ui to start or reuse my local Philippines Health Coverage guide."
