@@ -76,6 +76,9 @@ supported-harness review gates to pass independently.
 
 ## Internal Support
 
+Treat `manifest.json` as package discovery metadata only; it does not grant
+runtime authority or replace this skill contract.
+
 After this skill selects the requested action, use only:
 
 ```bash
